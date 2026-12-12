@@ -8,28 +8,51 @@ function Home() {
     const [data, setData] = useState(null);
     const [error, setError] = useState("");
 
-    async function searchUser() {
-        setError("");
+async function searchUser() {
+    const username = user.trim();
 
-        if (!user) return;
+    if (!username) {
+        setError("Please enter a GitHub username.");
+        return;
+    }
 
-        try {
-            const response = await fetch(
-                `https://api.github.com/users/${user}`
-            );
+    setError("");
 
-            if (!response.ok) {
-                throw new Error("No user found ...");
+    try {
+        const response = await fetch(
+            `https://api.github.com/users/${encodeURIComponent(username)}`
+        );
+
+        if (response.status === 404) {
+            throw new Error("GitHub user not found.");
+        }
+
+        if (response.status === 403 || response.status === 429) {
+            const remaining = response.headers.get("x-ratelimit-remaining");
+            const reset = response.headers.get("x-ratelimit-reset");
+
+            if (remaining === "0" && reset) {
+                const resetTime = new Date(Number(reset) * 1000);
+                throw new Error(
+                    `Rate limit exceeded. Try again after ${resetTime.toLocaleTimeString()}.`
+                );
             }
 
-            const info = await response.json();
-            setData(info);
-
-        } catch (err) {
-            setError(err.message);
-            setData(null);
+            throw new Error("GitHub rate limit exceeded. Please try again later.");
         }
+
+        if (!response.ok) {
+            throw new Error("Something went wrong. Please try again.");
+        }
+
+        const info = await response.json();
+        setData(info);
+
+    } catch (err) {
+        setError(err.message);
+        setData(null);
     }
+}
 
     return (
         <main>

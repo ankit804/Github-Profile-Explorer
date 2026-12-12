@@ -3,7 +3,6 @@ import Navbar from "./Nav/Navbar";
 
 function App() {
     return <>
-       <Navbar />
         <Router />
     </>
 }
