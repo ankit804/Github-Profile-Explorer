@@ -113,16 +113,12 @@ function Profile() {
                     <div className="repo-grid">
                         {repositories.map((repo) => (
                             <a className="repo-card" href={repo.html_url} target="_blank" rel="noreferrer" key={repo.id}>
-                                <div className="repo-card-top">
-                                    <span className="repo-icon" aria-hidden="true">⌘</span>
-                                    <span className="repo-arrow" aria-hidden="true">↗</span>
-                                </div>
                                 <h3>{repo.name}</h3>
                                 <p className="repo-description">{repo.description || "A project shared on GitHub."}</p>
                                 <div className="repo-meta">
-                                    {repo.language && <span className="repo-language"><i />{repo.language}</span>}
-                                    <span>☆ {repo.stargazers_count}</span>
-                                    <span>⑂ {repo.forks_count}</span>
+                                    {repo.language && <span>Language: {repo.language}</span>}
+                                    <span>Stars: {repo.stargazers_count}</span>
+                                    <span>Forks: {repo.forks_count}</span>
                                 </div>
                             </a>
                         ))}

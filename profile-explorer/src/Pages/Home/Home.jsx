@@ -7,8 +7,10 @@ function Home() {
     const [user, setUser] = useState("");
     const [data, setData] = useState(null);
     const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
 
-async function searchUser() {
+async function searchUser(event) {
+    event.preventDefault();
     const username = user.trim();
 
     if (!username) {
@@ -17,6 +19,8 @@ async function searchUser() {
     }
 
     setError("");
+    setData(null);
+    setLoading(true);
 
     try {
         const response = await fetch(
@@ -51,46 +55,55 @@ async function searchUser() {
     } catch (err) {
         setError(err.message);
         setData(null);
+    } finally {
+        setLoading(false);
     }
 }
 
     return (
-        <main>
-            <h1 className="maintext">Explore Github Profiles.</h1>
-            <p className="below-text">
-                Discover developers and their work.
-            </p>
+        <main className="home-page">
+            <section className="home-hero">
+                <p className="home-eyebrow">GITHUB PROFILE EXPLORER</p>
+                <h1 className="maintext">Find your next favorite developer.</h1>
+                <p className="below-text">
+                    Search a GitHub username to discover their profile and public projects.
+                </p>
 
-            <div className="main">
+            <form className="main" onSubmit={searchUser}>
                 <input
                     type="text"
                     className="search-user"
-                    placeholder="Enter the username..."
+                    placeholder="Try a username, like octocat"
+                    aria-label="GitHub username"
                     value={user}
                     onChange={(e) => setUser(e.target.value)}
                 />
 
-                <button onClick={searchUser}>
-                    <span>
-                        <FaSearch />
-                    </span>
+                <button type="submit" disabled={loading} aria-label="Search GitHub profiles">
+                    {loading ? "Searching..." : <><FaSearch /> <span>Search</span></>}
                 </button>
-            </div>
+            </form>
+            </section>
 
             {data && (
-                <div className="each-card" key={data.id}>
+                <section className="each-card" key={data.id} aria-label="GitHub profile result">
                     <img
                         src={data.avatar_url}
-                        alt="avatar"
+                        alt={`${data.login}'s avatar`}
                     />
 
-                    <h1>{data.name}</h1>
-                    <h2>{data.login}</h2>
+                    <div className="result-copy">
+                        <p className="result-label">PROFILE FOUND</p>
+                        <h2>{data.name || data.login}</h2>
+                        <p className="result-login">@{data.login}</p>
+                        {data.bio && <p className="result-bio">{data.bio}</p>}
+                        <p className="result-stats">{data.followers} followers <span>·</span> {data.public_repos} public repositories</p>
+                    </div>
 
-                    <a href={`/profile/${data.login}`}>
+                    <a className="result-link" href={`/profile/${data.login}`}>
                         View Profile
                     </a>
-                </div>
+                </section>
             )}
 
             {error && <Notfound error={error} />}
