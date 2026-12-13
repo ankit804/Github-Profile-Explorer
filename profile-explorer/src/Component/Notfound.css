@@ -1,29 +1,30 @@
-.error-box{
-    width: 400px;
-    min-height: 10vh;
-    box-shadow: 0 0 10px rgba(0, 0,0,0.2);
-    border-radius: 10px;
-    margin: 100px auto;
-    padding: 20px 5px;
+.error-box {
+    max-width: 460px;
+    margin: 28px auto 0;
+    padding: 22px;
+    border: 1px solid #e5e8f0;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(35, 45, 75, .06);
     text-align: center;
-    line-height: 30px;
 }
 
-.error-box h1{
-    font-family: Arial, Helvetica, sans-serif;
-    color: rgb(18, 18, 41);
-    
+.error-box h1 {
+    color: #25283a;
+    font-size: 1.1rem;
 }
 
-.error-box p{
-    color: gray;
-
+.error-box p {
+    margin-top: 8px;
+    color: #72778a;
 }
 
-.error-box a{
-    color: black;
+.error-box a {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 8px 12px;
+    border-radius: 7px;
+    background: #f0edff;
+    color: #5543b2;
     text-decoration: none;
-    padding: 5px;
-    background-color: aquamarine;
-    border-radius: 5px;
 }
