@@ -75,11 +75,15 @@ async function searchUser(event) {
                     className="search-user"
                     placeholder="Try a username, like octocat"
                     aria-label="GitHub username"
+                    autoComplete="username"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    maxLength={39}
                     value={user}
                     onChange={(e) => setUser(e.target.value)}
                 />
 
-                <button type="submit" disabled={loading} aria-label="Search GitHub profiles">
+                <button type="submit" disabled={loading} aria-label="Search GitHub profiles" aria-live="polite">
                     {loading ? "Searching..." : <><FaSearch /> <span>Search</span></>}
                 </button>
             </form>
@@ -106,7 +110,7 @@ async function searchUser(event) {
                 </section>
             )}
 
-            {error && <Notfound error={error} />}
+            {error && <div role="alert"><Notfound error={error} /></div>}
         </main>
     );
 }
